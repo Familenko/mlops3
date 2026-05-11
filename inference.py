@@ -4,7 +4,7 @@ from torchvision.models import MobileNet_V2_Weights
 from PIL import Image
 import sys
 
-model = torch.jit.load("model/model.pt")
+model = torch.jit.load("model.pt")
 model.eval()
 
 weights = MobileNet_V2_Weights.DEFAULT
