@@ -1,0 +1,20 @@
+FROM python:3.9
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    libglib2.0-0 libsm6 libxrender1 libxext6 \
+    && apt-get update
+
+# Install Python packages
+RUN pip install torch torchvision pillow
+
+# Copy application code and the model
+COPY example.jpg .
+COPY inference.py .
+COPY model.pt .
+
+# Default command
+ENTRYPOINT ["python", "inference.py", "example.jpg"]
